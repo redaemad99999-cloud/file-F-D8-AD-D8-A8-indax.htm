@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8c6df">
+<title>عالمي الجميل - منه ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root{
+  --pink:#e84f91;
+  --purple:#9b70d6;
+  --gold:#e9b85b;
+  --text:#74364f;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  color:var(--text);
+  background:linear-gradient(135deg,#fff0f7,#f4eaff,#e9f7ff,#fff4df);
+  background-size:300% 300%;
+  animation:bgMove 15s ease infinite;
+  overflow-x:hidden;
+}
+
+@keyframes bgMove{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer;border:0}
+
+#hearts{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.heart{
+  position:absolute;
+  bottom:-60px;
+  animation:floatUp linear infinite;
+  opacity:0;
+}
+
+@keyframes floatUp{
+  10%{opacity:.8}
+  100%{transform:translateY(-115vh) rotate(50deg);opacity:0}
+}
+
+.container{
+  position:relative;
+  z-index:1;
+  width:min(900px,93%);
+  margin:auto;
+  padding:20px 0 45px;
+}
+
+.hidden{display:none!important}
+
+.btn{
+  padding:12px 25px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#f27eaf,#bd4e99,#9172d9);
+  color:white;
+  font-size:15px;
+  font-weight:800;
+  box-shadow:0 8px 22px #b94d8730;
+  transition:.3s;
+}
+
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+
+.btn-light{
+  background:#fff;
+  color:#bd4e8c;
+  border:1px solid #f1b6d2;
+  box-shadow:none;
+}
+
+.panel{
+  background:#ffffffd9;
+  backdrop-filter:blur(14px);
+  border:1px solid #fff;
+  border-radius:27px;
+  padding:25px;
+  margin:20px 0;
+  box-shadow:0 15px 40px #a94d7020;
+}
+
+.section-title{
+  text-align:center;
+  color:#cb4c82;
+  margin:0 0 8px;
+}
+
+.section-subtitle{
+  text-align:center;
+  font-size:14px;
+  line-height:2;
+  color:#96647a;
+}
+
+/* شاشة الدخول */
+
+#intro{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px 0;
+}
+
+.intro-card{
+  width:min(650px,100%);
+  padding:35px 20px;
+  border-radius:35px;
+  background:#ffffffbd;
+  border:2px solid #fff;
+  box-shadow:0 20px 60px #d75b9630;
+  position:relative;
+  overflow:hidden;
+}
+
+.intro-card:before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px dashed #e8a2c4;
+  border-radius:28px;
+  pointer-events:none;
+}
+
+.intro-label{
+  color:#bd5790;
+  font-weight:bold;
+  position:relative;
+}
+
+.intro-title{
+  font-size:clamp(42px,10vw,75px);
+  margin:8px 0;
+  color:#d84d91;
+  text-shadow:0 5px 15px #e98ab555;
+  animation:titleGlow 2s infinite alternate;
+  position:relative;
+}
+
+@keyframes titleGlow{
+  to{text-shadow:0 5px 25px #d84d91aa}
+}
+
+.gate{
+  width:min(330px,85%);
+  height:220px;
+  margin:20px auto;
+  display:flex;
+  perspective:1000px;
+  position:relative;
+  border:5px solid #d99ac0;
+  border-radius:20px;
+  background:linear-gradient(135deg,#fff1f7,#f4e4ff);
+  box-shadow:0 12px 30px #a94d7030;
+  overflow:hidden;
+}
+
+.gate:after{
+  content:"💗";
+  position:absolute;
+  font-size:45px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  z-index:0;
+}
+
+.gate-door{
+  width:50%;
+  height:100%;
+  position:relative;
+  z-index:1;
+  background:linear-gradient(145deg,#f7b6d4,#d77cb0);
+  border:2px solid #fff0f7;
+  transition:transform 1.5s cubic-bezier(.7,0,.2,1);
+  display:grid;
+  place-items:center;
+  font-size:35px;
+  color:white;
+  box-shadow:inset 0 0 20px #a33c7430;
+}
+
+.gate-door.left{transform-origin:left}
+.gate-door.right{transform-origin:right}
+
+.gate.open .left{transform:rotateY(-115deg)}
+.gate.open .right{transform:rotateY(115deg)}
+
+.intro-flowers{
+  font-size:30px;
+  letter-spacing:8px;
+  margin:12px 0;
+  animation:flowerMove 3s infinite ease-in-out;
+}
+
+@keyframes flowerMove{
+  50%{transform:translateY(-8px) rotate(3deg)}
+}
+
+.intro-text{
+  line-height:2.2;
+  color:#90617c;
+  position:relative;
+}
+
+/* صورة رضا ومنة */
+
+.couple-photo{
+  width:min(280px,85%);
+  height:340px;
+  object-fit:cover;
+  display:block;
+  margin:18px auto;
+  border:5px solid #fff;
+  border-radius:22px;
+  box-shadow:0 8px 25px #d75b9630;
+}
+
+/* الهيدر */
+
+header{
+  text-align:center;
+  padding:30px 10px;
+}
+
+.main-heart{
+  font-size:85px;
+  display:block;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{50%{transform:scale(1.2)}}
+
+h1{
+  font-size:clamp(42px,9vw,70px);
+  color:#dc548a;
+  margin:10px 0;
+}
+
+.subtitle{line-height:2;font-size:17px}
+
+/* الرسائل */
+
+.messages-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:25px;
+}
+
+.message-card{
+  border:2px solid #fff;
+  border-radius:22px;
+  padding:20px 12px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 8px 20px #c94f8315;
+  position:relative;
+  overflow:hidden;
+}
+
+.message-card:after{
+  content:"✿";
+  position:absolute;
+  left:8px;
+  top:3px;
+  font-size:24px;
+  opacity:.4;
+}
+
+.message-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 15px 25px #c94f8330;
+}
+
+.card-heart{display:block;font-size:38px;margin-bottom:7px}
+.message-card h3{color:#c74a7d;margin:5px 0;font-size:16px}
+.message-card p{color:#95647a;font-size:12px;margin:0}
+
+.page{
+  position:relative;
+  overflow:hidden;
+  border-radius:28px;
+  padding:35px 20px;
+  min-height:440px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:3px solid #fff;
+  box-shadow:inset 0 0 35px #ffffff90,0 10px 30px #b94d8720;
+}
+
+.page:before,.page:after{
+  content:"🌸";
+  position:absolute;
+  font-size:35px;
+  opacity:.6;
+}
+.page:before{top:12px;right:15px}
+.page:after{bottom:12px;left:15px}
+
+.page-heart{font-size:75px;animation:beat 1.2s infinite}
+.page-number{font-size:13px;margin:12px 0;opacity:.7}
+.page-message{
+  font-size:clamp(20px,4vw,27px);
+  font-weight:700;
+  line-height:2.2;
+  max-width:650px;
+  animation:appear .7s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.page-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:28px;
+}
+
+/* الذكريات */
+
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:20px;
+}
+
+.memory-card{
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 6px 18px #00000012;
+  text-align:center;
+}
+
+.memory-card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  display:block;
+}
+
+.memory-placeholder{
+  height:160px;
+  display:grid;
+  place-items:center;
+  background:#ffe1ed;
+  font-size:48px;
+}
+
+.memory-card p{padding:8px;margin:0;font-weight:bold}
+
+.upload{text-align:center;margin:20px 0}
+.upload label{
+  display:inline-block;
+  background:white;
+  color:#c7477d;
+  border:1px dashed #d66b96;
+  border-radius:25px;
+  padding:12px 18px;
+  cursor:pointer;
+}
+.upload input{display:none}
+
+/* الملحوظات */
+
+.notes-area{
+  margin-top:20px;
+  background:linear-gradient(145deg,#fff0f7,#f2eaff,#edf8ff);
+  border:2px solid #fff;
+  border-radius:23px;
+  padding:20px;
+}
+
+.notes-form{
+  display:grid;
+  gap:12px;
+}
+
+.notes-form select,
+.notes-form textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #eab4d0;
+  border-radius:15px;
+  outline:none;
+  background:#fff;
+  color:#74364f;
+  font-size:15px;
+}
+
+.notes-form textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+.notes-form select:focus,
+.notes-form textarea:focus{
+  border-color:#d45a99;
+  box-shadow:0 0 0 3px #eab4d033;
+}
+
+.notes-list{
+  display:grid;
+  gap:12px;
+  margin-top:20px;
+}
+
+.note-card{
+  background:#fff;
+  border:1px solid #f2c3d9;
+  border-right:5px solid #dc6b9f;
+  padding:15px;
+  border-radius:16px;
+  box-shadow:0 5px 15px #a94d7010;
+  animation:appear .4s ease;
+}
+
+.note-card.menna{border-right-color:#a17bdc}
+.note-card strong{color:#c44e88}
+.note-card p{line-height:2;margin:8px 0;white-space:pre-wrap}
+.note-date{font-size:11px;color:#a78a9b}
+
+.delete-note{
+  background:#fff0f5;
+  color:#bd4e7e;
+  border-radius:20px;
+  padding:6px 12px;
+  font-size:12px;
+  margin-top:8px;
+}
+
+.empty-notes{
+  text-align:center;
+  padding:20px;
+  color:#a47a91;
+}
+
+/* الفوتر */
+
+footer{
+  text-align:center;
+  padding:25px 5px;
+  color:#a45c78;
+  font-size:14px;
+  line-height:2;
+}
+
+.developer{
+  text-align:center;
+  margin-top:15px;
+  padding-top:12px;
+  border-top:1px dashed #e8a2c4;
+  color:#a64d79;
+}
+
+.developer p{
+  margin:0;
+  font-size:13px;
+}
+
+.developer h3{
+  margin:5px 0;
+  font-size:22px;
+  font-weight:800;
+  color:#cb4c82;
+}
+
+.developer small{
+  font-size:12px;
+  opacity:.8;
+}
+
+.spark{
+  position:fixed;
+  z-index:10;
+  pointer-events:none;
+  font-size:24px;
+  animation:burst 1.5s forwards;
+}
+
+@keyframes burst{
+  to{
+    transform:translate(var(--x),var(--y)) rotate(220deg) scale(1.5);
+    opacity:0;
+  }
+}
+
+@media(max-width:550px){
+  .messages-grid,.memory-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .message-card{padding:15px 8px}
+  .page{min-height:400px;padding:25px 15px}
+  .intro-card{padding:30px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<main class="container">
+
+<!-- شاشة الدخول -->
+
+<section id="intro">
+  <div class="intro-card">
+    <div class="intro-label">عالم معمول مخصوص ليكي ❤️</div>
+    <h1 class="intro-title">يا منه</h1>
+    <div class="intro-flowers">🌹 🌸 💐 🌷</div>
+
+    <img
+      class="couple-photo"
+      src="photo_5845677865884651999_w.jpg"
+      alt="رضا ومنة"
+    >
+
+    <p class="intro-text">
+      ورا الباب ده عالم صغير مليان حب وذكريات وكلام من القلب...
+      مستنياكي تكتشفيه بنفسك 💗
+    </p>
+
+    <button class="btn" id="enterButton" onclick="enterWorld()">
+      افتحي الباب وادخلي عالمك 💌
+    </button>
+  </div>
+</section>
+
+<!-- الصفحة الرئيسية -->
+
+<header id="home" class="hidden">
+  <span style="color:#c64b80">رسالة مخصوص لشخص مميز ❤️</span>
+  <span class="main-heart">💗</span>
+  <h1>يا منه</h1>
+  <p class="subtitle">
+    عملتلك عالم صغير مليان حب...
+    كل قلب فيه رسالة ليكي، وكل رسالة وراها حكاية. 💕
+  </p>
+  <button class="btn" onclick="showMessages()">افتحي رسائلك 💌</button>
+</header>
+
+<!-- قائمة الرسائل -->
+
+<section class="panel hidden" id="messagesSection">
+  <h2 class="section-title">رسائل من قلبي ليكي 💗</h2>
+  <p class="section-subtitle">اختاري أي قلب علشان تفتحي رسالتك.</p>
+  <div class="messages-grid" id="messagesGrid"></div>
+
+  <div class="page-actions">
+    <button class="btn" onclick="showMemories()">ذكرياتنا 📸</button>
+    <button class="btn btn-light" onclick="showNotes()">ملحوظاتنا 💌</button>
+    <button class="btn btn-light" onclick="goHome()">الصفحة الرئيسية 🏡</button>
+  </div>
+</section>
+
+<!-- الرسالة المنفردة -->
+
+<section class="panel hidden" id="singleSection">
+  <div class="page" id="messagePage">
+    <span class="page-heart" id="pageHeart">💗</span>
+    <div class="page-number" id="pageNumber"></div>
+    <div class="page-message" id="pageMessage"></div>
+    <div class="page-actions">
+      <button class="btn" onclick="nextMessage()">الرسالة اللي بعدها 💌</button>
+      <button class="btn btn-light" onclick="backMessages()">كل الرسائل ❤️</button>
+      <button class="btn btn-light" onclick="goHome()">خروج 🏡</button>
+    </div>
+  </div>
+</section>
+
+<!-- الذكريات -->
+
+<section class="panel hidden" id="memoriesSection">
+  <h2 class="section-title">ذكرياتنا الحلوة 📸</h2>
+  <p class="section-subtitle">كل صورة تحكي حكاية جديدة.</p>
+
+  <div class="memory-grid" id="memoryGrid">
+    <div class="memory-card"><div class="memory-placeholder">🌸</div><p>أول ذكرى حلوة</p></div>
+    <div class="memory-card"><div class="memory-placeholder">💞</div><p>ضحكة مش بننساها</p></div>
+    <div class="memory-card"><div class="memory-placeholder">✨</div><p>أيامنا الجميلة</p></div>
+    <div class="memory-card"><div class="memory-placeholder">💗</div><p>والأحلى لسه جاي</p></div>
+  </div>
+
+  <div class="upload">
+    <label for="photoInput">＋ أضيفي صورنا وذكرياتنا</label>
+    <input type="file" id="photoInput" accept="image/*" multiple>
+  </div>
+
+  <div class="page-actions">
+    <button class="btn" onclick="backMessages()">ارجعي للرسائل 💕</button>
+    <button class="btn btn-light" onclick="showNotes()">ملحوظاتنا 💌</button>
+  </div>
+</section>
+
+<!-- الملحوظات -->
+
+<section class="panel hidden" id="notesSection">
+  <h2 class="section-title">ركن كلامنا لبعض 💌</h2>
+  <p class="section-subtitle">
+    هنا تقدروا تسيبوا لبعض كلمة حلوة أو رسالة صغيرة من القلب.
+  </p>
+
+  <div class="notes-area">
+    <form class="notes-form" onsubmit="addNote(event)">
+      <label for="sender"><strong>مين صاحب الملحوظة؟</strong></label>
+      <select id="sender" required>
+        <option value="رضا">رضا ❤️</option>
+        <option value="منة">منة 💗</option>
+      </select>
+
+      <label for="noteText"><strong>اكتب رسالتك هنا</strong></label>
+      <textarea id="noteText" maxlength="1000"
+        placeholder="اكتب كلمة حلوة تفرّح قلب اللي بتحبه..." required></textarea>
+
+      <button class="btn" type="submit">احفظ الملحوظة 💕</button>
+    </form>
+
+    <h3 class="section-title" style="margin-top:25px">رسائلنا لبعض 🌷</h3>
+    <div class="notes-list" id="notesList"></div>
+  </div>
+
+  <div class="page-actions">
+    <button class="btn" onclick="backMessages()">الرجوع للرسائل ❤️</button>
+    <button class="btn btn-light" onclick="goHome()">الصفحة الرئيسية 🏡</button>
+  </div>
+</section>
+
+<footer>
+  كل كلمة هنا طالعة من قلبي... مخصوص علشانك يا منه ❤️
+  <br>
+  جميع الحقوق محفوظة لدى رضا عماد ©
+
+  <div class="developer">
+    <p>Developed with ❤️ by</p>
+    <h3>Reda Emad</h3>
+    <small>جميع الحقوق محفوظة © 2026</small>
+  </div>
+</footer>
+
+</main>
+
+<script>
+
+// رسائل الحب الأصلية
+
+const messages = [
+{title:"أول رسالة ليكي",text:"يا منه، إنتِ مش مجرد شخص بحبه، إنتِ حتة من قلبي مش عايز الدنيا تاخدها مني أبدًا.",color:"#ffe4ed",heart:"#e94f8b",symbol:"💗"},
+{title:"وجودك في حياتي",text:"كل مرة بتكلم معاكي بحس إن اليوم بقى أحلى، وإن كل حاجة كانت مضايقاني اختفت.",color:"#fff0dc",heart:"#f29a43",symbol:"🧡"},
+{title:"كل يوم مميز",text:"أنا مش محتاج يوم مميز علشان أقولك إني بحبك، وجودك لوحده بيخلّي كل يوم مميز.",color:"#fff3c9",heart:"#e6b52f",symbol:"💛"},
+{title:"ضحكتك",text:"نفسي أفضل السبب اللي يخلي ضحكتك تظهر حتى في أصعب أيامك.",color:"#e5f9e9",heart:"#49b978",symbol:"💚"},
+{title:"أمنيتي",text:"لو كان ليا أمنية واحدة، هتكون إنك تفضلي جنبي ونفضل نختار بعض كل يوم.",color:"#e4f1ff",heart:"#5898e7",symbol:"💙"},
+{title:"تفاصيلك",text:"بحب تفاصيلك الصغيرة، كلامك، ضحكتك، زعلك، وحتى طريقتك لما بتتدلعي.",color:"#eee7ff",heart:"#9470df",symbol:"💜"},
+{title:"مكانك",text:"مهما قابلت ناس، هيفضل ليكي مكان جوايا محدش يعرف يقرب منه.",color:"#fbe3ed",heart:"#d95791",symbol:"💖"},
+{title:"ذكرياتنا",text:"عايز أعيش معاكي ذكريات كتير، نضحك عليها بعد سنين ونقول يااه فاكرة الأيام دي؟",color:"#e1f8f4",heart:"#37aa9a",symbol:"🩵"},
+{title:"بحبك زي ما إنتِ",text:"بحبك مش علشان إنتِ مثالية، بحبك علشان إنتِ منه، وده كفاية عندي.",color:"#ffe7dc",heart:"#e67d56",symbol:"🧡"},
+{title:"أجمل صدفة",text:"يا أجمل صدفة في حياتي، وجودك عوضني عن حاجات كتير معرفتش أوصفها.",color:"#fce4f5",heart:"#d75caf",symbol:"💗"},
+{title:"اسمك",text:"عارفة يا منه؟ أنا كل ما بشوف اسمك ببتسم من غير ما أحس. ❤️",color:"#ffe5ed",heart:"#e34f83",symbol:"💓"},
+{title:"مكاني الآمن",text:"لو الدنيا كلها اتغيرت، أتمنى قلبك يفضل مكاني الآمن. 💗",color:"#e7e8ff",heart:"#7776db",symbol:"💜"},
+{title:"جنبك",text:"نفسي أكون جنبك في كل لحظة حلوة، وأهون عليكي كل لحظة صعبة. 🥹",color:"#e2f6f1",heart:"#47ad9a",symbol:"💚"},
+{title:"حكايتنا",text:"إنتِ الحكاية اللي مش عايز أوصل لنهايتها أبدًا. 💞",color:"#fff0d9",heart:"#e6a13e",symbol:"🧡"},
+{title:"كل نبضة",text:"كل نبضة في قلبي بتفكرني إن في حد غالي اسمه منه. 💓",color:"#fce3f3",heart:"#d94f9d",symbol:"💖"},
+{title:"رسالة أخيرة",text:"يا منه، لو في يوم نسيتي قد إيه إنتِ غالية عندي، افتحي الرسائل دي تاني. هتلاقيني لسه بحبك، ولسه بتمنى أشوفك مبسوطة، ولسه كل اختيارات قلبي بتختارك إنتِ. ❤️",color:"#ffe1ec",heart:"#db4384",symbol:"💝"}
+];
+
+let currentMessage=0;
+
+// شاشة الدخول وفتح البوابة
+
+function enterWorld(){
+  const gate=document.getElementById("gate");
+  const button=document.getElementById("enterButton");
+
+  if(gate) gate.classList.add("open");
+
+  button.disabled=true;
+  button.textContent="أهلاً بيكي في عالمك ❤️";
+
+  celebrate("🌹");
+
+  setTimeout(()=>{
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+    createHearts();
+    celebrate("💗");
+  },1500);
+}
+
+// القلوب المتحركة
+
+function createHearts(color){
+  const box=document.getElementById("hearts");
+  box.innerHTML="";
+
+  const symbols=["♥","♡","💗","💕","🌸","🌹","✨","💖"];
+
+  for(let i=0;i<55;i++){
+    const heart=document.createElement("span");
+    heart.className="heart";
+    heart.textContent=symbols[i%symbols.length];
+    heart.style.color=color||["#ed6b9f","#bd83d9","#e8ad55","#73b9d7"][i%4];
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(8+Math.random()*12)+"s";
+    heart.style.animationDelay=(-Math.random()*15)+"s";
+    box.appendChild(heart);
+  }
+}
+
+createHearts();
+
+// إنشاء بطاقات الرسائل
+
+function buildMessages(){
+  const grid=document.getElementById("messagesGrid");
+
+  messages.forEach((msg,index)=>{
+    const card=document.createElement("div");
+    card.className="message-card";
+    card.style.background=`linear-gradient(145deg,#fff,${msg.color})`;
+    card.style.borderColor=msg.heart;
+
+    card.innerHTML=`
+      <span class="card-heart" style="color:${msg.heart}">${msg.symbol}</span>
+      <h3>${msg.title}</h3>
+      <p>اضغطي وافتحي رسالتك ❤️</p>
+    `;
+
+    card.onclick=()=>openMessage(index);
+    grid.appendChild(card);
+  });
+}
+buildMessages();
+
+// التحكم في الأقسام
+
+const sections=[
+  "home","messagesSection","singleSection",
+  "memoriesSection","notesSection","intro"
+];
+
+function hideAll(){
+  sections.forEach(id=>document.getElementById(id).classList.add("hidden"));
+}
+
+function goHome(){
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+  createHearts();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showMessages(){
+  hideAll();
+  document.getElementById("messagesSection").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function backMessages(){showMessages()}
+
+function showMemories(){
+  hideAll();
+  document.getElementById("memoriesSection").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showNotes(){
+  hideAll();
+  document.getElementById("notesSection").classList.remove("hidden");
+  renderNotes();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// فتح الرسائل
+
+function openMessage(index){
+  currentMessage=index;
+  hideAll();
+
+  const msg=messages[index];
+  const page=document.getElementById("messagePage");
+
+  page.style.background=`linear-gradient(145deg,#fff,${msg.color})`;
+  page.style.borderColor=msg.heart;
+
+  document.getElementById("pageHeart").textContent=msg.symbol;
+  document.getElementById("pageHeart").style.color=msg.heart;
+  document.getElementById("pageNumber").textContent=
+    `رسالة رقم ${index+1} من ${messages.length}`;
+
+  const text=document.getElementById("pageMessage");
+  text.textContent=msg.text;
+  text.style.animation="none";
+  void text.offsetWidth;
+  text.style.animation="appear .7s ease";
+
+  createHearts(msg.heart);
+
+  document.getElementById("singleSection").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  celebrate(msg.symbol);
+}
+
+function nextMessage(){
+  if(currentMessage<messages.length-1){
+    openMessage(currentMessage+1);
+  }else{
+    showMemories();
+  }
+}
+
+// المؤثرات
+
+function celebrate(symbol="💗"){
+  const icons=[symbol,"💗","💕","💖","✨","🌸","🌹"];
+
+  for(let i=0;i<30;i++){
+    const item=document.createElement("span");
+    item.className="spark";
+    item.textContent=icons[Math.floor(Math.random()*icons.length)];
+    item.style.left=(35+Math.random()*30)+"vw";
+    item.style.top=(35+Math.random()*25)+"vh";
+    item.style.setProperty("--x",(Math.random()-.5)*window.innerWidth*.8+"px");
+    item.style.setProperty("--y",(-80-Math.random()*window.innerHeight*.6)+"px");
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),1600);
+  }
+}
+
+// إضافة الصور للذكريات
+
+document.getElementById("photoInput").addEventListener("change",function(event){
+  const files=Array.from(event.target.files);
+  const grid=document.getElementById("memoryGrid");
+
+  files.forEach(file=>{
+    if(!file.type.startsWith("image/"))return;
+
+    const reader=new FileReader();
+
+    reader.onload=function(e){
+      const card=document.createElement("div");
+      card.className="memory-card";
+
+      const img=document.createElement("img");
+      img.src=e.target.result;
+      img.alt="ذكرى جميلة";
+
+      const caption=document.createElement("p");
+      caption.textContent=file.name.replace(/\.[^.]+$/,"")||"ذكرى جميلة";
+
+      card.appendChild(img);
+      card.appendChild(caption);
+      grid.appendChild(card);
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  if(files.length)celebrate("💗");
+});
+
+// نظام الملحوظات - حفظ على نفس الجهاز
+
+function getNotes(){
+  try{
+    return JSON.parse(localStorage.getItem("redaMennaNotes")||"[]");
+  }catch(error){
+    return [];
+  }
+}
+
+function addNote(event){
+  event.preventDefault();
+
+  const sender=document.getElementById("sender").value;
+  const text=document.getElementById("noteText").value.trim();
+
+  if(!text)return;
+
+  const notes=getNotes();
+
+  notes.unshift({
+    id:Date.now(),
+    sender:sender,
+    text:text,
+    date:new Date().toLocaleString("ar-EG")
+  });
+
+  localStorage.setItem("redaMennaNotes",JSON.stringify(notes));
+
+  document.getElementById("noteText").value="";
+  renderNotes();
+  celebrate(sender==="رضا"?"💗":"💜");
+}
+
+function renderNotes(){
+  const list=document.getElementById("notesList");
+  const notes=getNotes();
+
+  list.innerHTML="";
+
+  if(notes.length===0){
+    list.innerHTML='<div class="empty-notes">لسه مفيش ملحوظات... ابدأوا واكتبوا لبعض كلمة حلوة 🌸</div>';
+    return;
+  }
+
+  notes.forEach(note=>{
+    const card=document.createElement("div");
+    card.className="note-card "+(note.sender==="منة"?"menna":"");
+
+    const name=document.createElement("strong");
+    name.textContent=note.sender+" "+(note.sender==="منة"?"💗":"❤️");
+
+    const message=document.createElement("p");
+    message.textContent=note.text;
+
+    const date=document.createElement("div");
+    date.className="note-date";
+    date.textContent=note.date;
+
+    const remove=document.createElement("button");
+    remove.className="delete-note";
+    remove.textContent="حذف الملحوظة";
+    remove.onclick=()=>deleteNote(note.id);
+
+    card.append(name,message,date,remove);
+    list.appendChild(card);
+  });
+}
+
+function deleteNote(id){
+  if(!confirm("متأكد إنك عايز تحذف الملحوظة؟"))return;
+
+  const notes=getNotes().filter(note=>note.id!==id);
+  localStorage.setItem("redaMennaNotes",JSON.stringify(notes));
+  renderNotes();
+}
+
+</script>
+
+</body>
+</html>
